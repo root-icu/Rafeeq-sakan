@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفيق سكن — ابحث عن شريك سكن موثّق في السعودية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#FFFFFF;
+  --paper:#FFFFFF;
+  --ink:#241E1C;
+  --ink-soft:#6E6560;
+  --najdi:#2C001E;      /* باذنجاني أوبونتو الداكن */
+  --palm:#E95420;       /* برتقالي أوبونتو */
+  --palm-tint:#FDE8DF;
+  --sand:#772953;       /* باذنجاني متوسط */
+  --mist:#F4F1F0;       /* رمادي فاتح */
+  --sand-tint:#F5EAF1;
+  --line:#E8E3E1;
+  --danger:#B4442E;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(44,0,30,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  background:var(--bone);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.disp{font-family:'Alexandria',sans-serif}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--palm);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.hwrap{max-width:1180px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Alexandria';font-weight:800;font-size:20px;color:var(--najdi)}
+.logo svg{width:34px;height:34px}
+nav.main{display:flex;gap:6px;margin-inline-start:auto}
+nav.main button{
+  padding:9px 16px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--ink-soft);
+  transition:background .18s,color .18s;
+}
+nav.main button:hover{background:var(--palm-tint);color:var(--najdi)}
+nav.main button.active{background:var(--najdi);color:#fff}
+.cta-top{
+  background:var(--palm);color:#fff;font-weight:700;font-size:14px;
+  padding:10px 20px;border-radius:999px;transition:transform .15s,box-shadow .15s;
+}
+.cta-top:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(233,84,32,.35)}
+@media(max-width:820px){
+  .hwrap{gap:12px;overflow-x:auto}
+  .cta-top{display:none}
+  nav.main button{padding:8px 12px;font-size:13px;white-space:nowrap}
+}
+
+/* ---------- Views ---------- */
+.view{display:none;animation:fadeUp .35s ease}
+.view.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- Hero ---------- */
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:var(--palm-tint);color:var(--palm);
+  font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:18px;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--palm);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;color:var(--najdi);line-height:1.35;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--palm);position:relative}
+.hero h1 em::after{
+  content:"";position:absolute;right:0;left:0;bottom:4px;height:10px;
+  background:var(--sand-tint);z-index:-1;border-radius:4px;
+}
+.hero p{font-size:17px;color:var(--ink-soft);max-width:52ch;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;
+  padding:13px 26px;border-radius:12px;transition:transform .15s,box-shadow .15s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--palm);color:#fff;box-shadow:0 8px 20px rgba(233,84,32,.3)}
+.btn-ghost{background:var(--paper);color:var(--najdi);border:1.5px solid var(--line)}
+.trust-strip{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.trust-strip .t{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink-soft);font-weight:500}
+.trust-strip svg{width:19px;height:19px;color:var(--palm)}
+
+/* Signature: بطاقة درع الثقة */
+.shield-card{
+  background:var(--paper);border-radius:22px;box-shadow:var(--shadow);
+  border:1px solid var(--line);padding:28px;position:relative;overflow:hidden;
+}
+.shield-card::before{
+  content:"";position:absolute;inset-inline-start:-60px;top:-60px;width:200px;height:200px;
+  background:radial-gradient(circle,var(--sand-tint) 0%,transparent 70%);
+}
+.sc-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;position:relative}
+.avatar{
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  font-family:'Alexandria';font-weight:700;font-size:20px;color:#fff;flex-shrink:0;
+}
+.sc-head .nm{font-weight:700;font-size:17px;color:var(--najdi)}
+.sc-head .sub{font-size:13px;color:var(--ink-soft)}
+.vbadge{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;
+  padding:4px 11px;border-radius:999px;margin-inline-start:auto;
+}
+.vbadge svg{width:14px;height:14px}
+.v-gold{background:var(--sand-tint);color:#772953}
+.v-green{background:var(--palm-tint);color:var(--palm)}
+.v-base{background:#EEF0EE;color:var(--ink-soft)}
+.check-list{display:flex;flex-direction:column;gap:12px;position:relative}
+.check{display:flex;align-items:center;gap:12px;font-size:14px}
+.check .ic{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--palm-tint);color:var(--palm);
+}
+.check .ic svg{width:16px;height:16px}
+.check.pending .ic{background:#F1EDEB;color:#A9A69C}
+.check.pending{color:var(--ink-soft)}
+.check b{font-weight:600}
+.sc-meter{margin-top:22px;position:relative}
+.sc-meter .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);margin-bottom:7px;font-weight:600}
+.meter{height:9px;border-radius:99px;background:#EFEAE8;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--palm),var(--sand));width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- Sections ---------- */
+.sec{padding:56px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 42px}
+.sec-head h2{font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--najdi);margin-bottom:12px}
+.sec-head p{color:var(--ink-soft);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px;position:relative;transition:transform .2s,box-shadow .2s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step .num{
+  font-family:'Alexandria';font-weight:800;font-size:15px;color:var(--palm);
+  background:var(--najdi);width:38px;height:38px;border-radius:11px;
+  display:grid;place-items:center;margin-bottom:16px;
+}
+.step h3{font-size:17.5px;color:var(--najdi);margin-bottom:8px;font-weight:700}
+.step p{font-size:14.5px;color:var(--ink-soft)}
+</style>
+<style>
+/* ---------- Browse view ---------- */
+.browse{display:grid;grid-template-columns:280px 1fr;gap:28px;padding:40px 0 64px}
+@media(max-width:900px){.browse{grid-template-columns:1fr}}
+.filters{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;height:fit-content;position:sticky;top:88px;
+}
+@media(max-width:900px){.filters{position:static}}
+.filters h3{font-size:16px;color:var(--najdi);margin-bottom:18px;font-weight:700}
+.fgroup{margin-bottom:20px}
+.fgroup label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:8px}
+.fgroup select,.fgroup input[type=number]{
+  width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:14px;background:var(--mist);color:var(--ink);
+}
+.fgroup select:focus,.fgroup input:focus{outline:none;border-color:var(--palm)}
+.seg{display:flex;background:var(--mist);border-radius:11px;padding:4px;gap:4px}
+.seg button{
+  flex:1;padding:8px 0;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--ink-soft);
+  transition:background .15s,color .15s;
+}
+.seg button.on{background:var(--najdi);color:#fff}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;
+  border:1.5px solid var(--line);color:var(--ink-soft);background:var(--paper);
+  transition:all .15s;
+}
+.chip.on{background:var(--palm-tint);border-color:var(--palm);color:var(--palm)}
+.results-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.results-head .cnt{font-size:14.5px;color:var(--ink-soft)}
+.results-head .cnt b{color:var(--najdi);font-family:'Alexandria'}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.rcard{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;
+  transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column;gap:14px;
+}
+.rcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.rc-top{display:flex;align-items:center;gap:12px}
+.rc-top .avatar{width:48px;height:48px;font-size:17px}
+.rc-top .nm{font-weight:700;font-size:15.5px;color:var(--najdi);display:flex;align-items:center;gap:6px}
+.rc-top .nm svg{width:15px;height:15px;color:var(--palm)}
+.rc-top .sub{font-size:12.5px;color:var(--ink-soft)}
+.rc-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:11.5px;font-weight:600;background:var(--mist);color:var(--ink-soft);padding:4px 11px;border-radius:999px;border:1px solid var(--line)}
+.rc-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:var(--ink-soft)}
+.rc-info .kv b{display:block;color:var(--najdi);font-family:'Alexandria';font-size:14.5px}
+.rc-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:14px;margin-top:auto}
+.price{font-family:'Alexandria';font-weight:800;font-size:18px;color:var(--najdi)}
+.price small{font-size:11.5px;color:var(--ink-soft);font-weight:500;font-family:'IBM Plex Sans Arabic'}
+.btn-sm{background:var(--najdi);color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:10px;transition:opacity .15s}
+.btn-sm:hover{opacity:.88}
+.empty{
+  grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--ink-soft);
+  background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--radius);
+}
+.empty b{display:block;color:var(--najdi);font-size:17px;margin-bottom:6px}
+
+/* ---------- Verification view ---------- */
+.verify-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;padding:48px 0 64px;align-items:start}
+@media(max-width:900px){.verify-grid{grid-template-columns:1fr}}
+.vlevels{display:flex;flex-direction:column;gap:16px}
+.vlevel{
+  background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:22px;
+  display:flex;gap:16px;align-items:flex-start;transition:border-color .2s;
+}
+.vlevel.hl{border-color:var(--sand);background:linear-gradient(180deg,var(--paper),var(--sand-tint) 240%)}
+.vlevel .ring{
+  width:52px;height:52px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  font-family:'Alexandria';font-weight:800;font-size:15px;
+}
+.ring-1{background:#EEF0EE;color:var(--ink-soft)}
+.ring-2{background:var(--palm-tint);color:var(--palm);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--palm-tint)}
+.ring-3{background:var(--sand-tint);color:#772953;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--sand)}
+.vlevel h4{font-size:16px;color:var(--najdi);margin-bottom:4px}
+.vlevel p{font-size:13.5px;color:var(--ink-soft)}
+.vform{
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow);
+}
+.vform h3{color:var(--najdi);font-size:20px;margin-bottom:6px}
+.vform>p{font-size:14px;color:var(--ink-soft);margin-bottom:24px}
+.vstep{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.vstep:last-of-type{border-bottom:none}
+.vstep .st-ic{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--mist);color:var(--ink-soft);transition:all .3s;
+}
+.vstep.done .st-ic{background:var(--palm);color:#fff}
+.vstep.now .st-ic{background:var(--sand-tint);color:#772953;box-shadow:0 0 0 3px var(--sand-tint)}
+.vstep .st-ic svg{width:19px;height:19px}
+.vstep h5{font-size:15px;color:var(--najdi);font-weight:700}
+.vstep p{font-size:13px;color:var(--ink-soft)}
+.vstep .act{margin-inline-start:auto;align-self:center;flex-shrink:0}
+.pill-done{font-size:12px;font-weight:700;color:var(--palm);background:var(--palm-tint);padding:5px 13px;border-radius:999px}
+.btn-verify{background:var(--palm);color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:10px}
+.btn-verify:hover{opacity:.9}
+.nafath-note{
+  margin-top:22px;background:var(--palm-tint);border-radius:12px;padding:14px 16px;
+  font-size:13px;color:var(--palm);display:flex;gap:10px;align-items:flex-start;
+}
+.nafath-note svg{width:18px;height:18px;flex-shrink:0;margin-top:2px}
+
+/* ---------- Roadmap ---------- */
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;padding-bottom:64px}
+.rd{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative;
+}
+.rd .soon{
+  position:absolute;top:18px;inset-inline-start:18px;font-size:11px;font-weight:700;
+  background:var(--sand-tint);color:#772953;padding:4px 11px;border-radius:999px;
+}
+.rd .soon.now{background:var(--palm-tint);color:var(--palm)}
+.rd .ic{
+  width:46px;height:46px;border-radius:13px;background:var(--najdi);color:var(--palm);
+  display:grid;place-items:center;margin:26px 0 14px;
+}
+.rd .ic svg{width:22px;height:22px}
+.rd h4{font-size:16.5px;color:var(--najdi);margin-bottom:6px}
+.rd p{font-size:13.5px;color:var(--ink-soft)}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);background:var(--paper);padding:34px 0;margin-top:20px}
+.fwrap{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink-soft)}
+
+
+/* ---------- Profile view ---------- */
+.pf-back{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink-soft);margin:28px 0 20px;transition:color .15s}
+.pf-back:hover{color:var(--palm)}
+.pf-grid{display:grid;grid-template-columns:1fr 340px;gap:26px;padding-bottom:64px;align-items:start}
+@media(max-width:900px){.pf-grid{grid-template-columns:1fr}}
+.pf-main{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.pf-head{display:flex;gap:18px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:22px;margin-bottom:22px;flex-wrap:wrap}
+.pf-head .avatar{width:72px;height:72px;font-size:26px}
+.pf-head h2{font-size:22px;color:var(--najdi);display:flex;align-items:center;gap:8px}
+.pf-head h2 svg{width:20px;height:20px;color:var(--palm)}
+.pf-head .sub{font-size:14px;color:var(--ink-soft)}
+.pf-sec{margin-bottom:24px}
+.pf-sec h4{font-size:15px;color:var(--najdi);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.pf-sec h4::before{content:"";width:4px;height:18px;border-radius:3px;background:var(--palm)}
+.pf-sec p{font-size:14.5px;color:var(--ink-soft)}
+.pf-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.pf-stat{background:var(--mist);border-radius:13px;padding:14px;text-align:center}
+.pf-stat b{display:block;font-family:'Alexandria';font-size:17px;color:var(--najdi)}
+.pf-stat span{font-size:12px;color:var(--ink-soft)}
+.pf-side{display:flex;flex-direction:column;gap:18px}
+.pf-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+.pf-card h4{font-size:15px;color:var(--najdi);margin-bottom:14px}
+.pf-actions{display:flex;flex-direction:column;gap:10px}
+.btn-block{width:100%;justify-content:center}
+.compat{display:flex;align-items:center;gap:14px}
+.compat .num{font-family:'Alexandria';font-weight:800;font-size:30px;color:var(--palm)}
+.compat p{font-size:12.5px;color:var(--ink-soft)}
+
+/* ---------- Chat view ---------- */
+.chat-grid{display:grid;grid-template-columns:300px 1fr;gap:22px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.chat-grid{grid-template-columns:1fr}.chat-list{display:flex;overflow-x:auto;gap:10px}.chat-item{min-width:210px}}
+.chat-list{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.chat-item{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:12px;text-align:right;transition:background .15s;width:100%}
+.chat-item:hover{background:var(--mist)}
+.chat-item.on{background:var(--palm-tint)}
+.chat-item .avatar{width:42px;height:42px;font-size:15px}
+.chat-item .nm{font-size:14px;font-weight:700;color:var(--najdi)}
+.chat-item .prev{font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.chat-box{background:var(--paper);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;height:560px;overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line);background:#fff}
+.chat-top .avatar{width:42px;height:42px;font-size:15px}
+.chat-top .nm{font-weight:700;font-size:15px;color:var(--najdi)}
+.chat-top .st{font-size:12px;color:var(--palm);font-weight:600}
+.chat-msgs{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--mist)}
+.msg{max-width:72%;padding:11px 16px;border-radius:16px;font-size:14px;line-height:1.6}
+.msg.them{background:#fff;border:1px solid var(--line);align-self:flex-start;border-start-start-radius:4px}
+.msg.me{background:var(--najdi);color:#fff;align-self:flex-end;border-start-end-radius:4px}
+.msg time{display:block;font-size:10.5px;opacity:.6;margin-top:4px}
+.chat-note{font-size:12px;color:var(--ink-soft);text-align:center;background:var(--sand-tint);border-radius:99px;padding:6px 16px;align-self:center}
+.chat-input{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line);background:#fff}
+.chat-input input{flex:1;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:14px;background:var(--mist)}
+.chat-input input:focus{outline:none;border-color:var(--palm)}
+.chat-input button{background:var(--palm);color:#fff;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;transition:opacity .15s}
+.chat-input button:hover{opacity:.88}
+
+/* ---------- Payments view ---------- */
+.pay-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding-bottom:24px;align-items:start}
+@media(max-width:900px){.pay-grid{grid-template-columns:1fr}}
+.pay-hero{background:linear-gradient(135deg,var(--najdi),#5E2750);border-radius:20px;padding:30px;color:#fff;position:relative;overflow:hidden}
+.pay-hero::after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:rgba(233,84,32,.25)}
+.pay-hero .lbl{font-size:13px;opacity:.85;margin-bottom:6px}
+.pay-hero .amt{font-family:'Alexandria';font-weight:800;font-size:40px}
+.pay-hero .amt small{font-size:15px;font-weight:500;font-family:'IBM Plex Sans Arabic';opacity:.85}
+.pay-split{display:flex;gap:12px;margin-top:22px;position:relative;z-index:1;flex-wrap:wrap}
+.pay-p{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:13px 17px;flex:1;min-width:150px}
+.pay-p .who{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.pay-p .who .avatar{width:30px;height:30px;font-size:12px}
+.pay-p b{font-family:'Alexandria';font-size:18px}
+.pay-p .st{font-size:11.5px;margin-top:3px}
+.st-paid{color:#7BE3A8}.st-wait{color:#FFC89E}
+.bills{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+.bills h4{font-size:16px;color:var(--najdi);margin-bottom:16px}
+.bill{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.bill:last-child{border-bottom:none}
+.bill .ic{width:40px;height:40px;border-radius:12px;background:var(--mist);display:grid;place-items:center;flex-shrink:0;font-size:18px}
+.bill .nm{font-size:14px;font-weight:700;color:var(--najdi)}
+.bill .sub{font-size:12px;color:var(--ink-soft)}
+.bill .amt{margin-inline-start:auto;font-family:'Alexandria';font-weight:700;font-size:15px;color:var(--najdi)}
+.bill .pillst{font-size:11px;font-weight:700;padding:4px 11px;border-radius:99px}
+.pill-ok{background:var(--palm-tint);color:var(--palm)}
+.pill-wt{background:var(--sand-tint);color:var(--sand)}
+.pay-history{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:64px}
+.pay-history h4{font-size:16px;color:var(--najdi);margin-bottom:14px}
+.htable{width:100%;border-collapse:collapse;font-size:13.5px}
+.htable th{text-align:right;font-size:12px;color:var(--ink-soft);font-weight:600;padding:9px 8px;border-bottom:1.5px solid var(--line)}
+.htable td{padding:11px 8px;border-bottom:1px solid var(--mist);color:var(--ink)}
+.htable td b{font-family:'Alexandria';color:var(--najdi)}
+.demo-band{display:inline-flex;align-items:center;gap:8px;background:var(--sand-tint);color:var(--sand);font-size:12.5px;font-weight:700;padding:7px 16px;border-radius:99px;margin-bottom:18px}
+
+/* toast */
+.toast{
+  position:fixed;bottom:26px;right:50%;transform:translateX(50%) translateY(80px);
+  background:var(--najdi);color:#fff;font-size:14px;font-weight:600;
+  padding:13px 24px;border-radius:12px;box-shadow:0 12px 30px rgba(44,0,30,.35);
+  transition:transform .3s;z-index:99;
+}
+.toast.show{transform:translateX(50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <a class="logo" href="#" onclick="go('home');return false">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M20 3 34 12v10c0 8-6.2 13.4-14 15C12.2 35.4 6 30 6 22V12L20 3z" fill="#2C001E"/><path d="M14 21l4 4 8-8" stroke="#E95420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      رفيق سكن
+    </a>
+    <nav class="main" aria-label="التنقل الرئيسي">
+      <button class="active" data-v="home" onclick="go('home')">الرئيسية</button>
+      <button data-v="browse" onclick="go('browse')">ابحث عن شريك</button>
+      <button data-v="verify" onclick="go('verify')">التحقق من الهوية</button>
+      <button data-v="chat" onclick="go('chat')">المحادثات</button>
+      <button data-v="pay" onclick="go('pay')">المدفوعات</button>
+      <button data-v="road" onclick="go('road')">قريبًا</button>
+    </nav>
+    <button class="cta-top" onclick="go('verify')">وثّق حسابك</button>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<section class="view on" id="v-home">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> جميع الأعضاء موثّقون عبر الهوية الوطنية</span>
+        <h1>اسكن مع شخص <em>تثق فيه</em>،<br>مو بس شخص تعرف اسمه</h1>
+        <p>«رفيق سكن» يربطك بشركاء سكن في مدن المملكة بعد تحقق فعلي من هويتهم وجهة عملهم — عشان تشارك السكن وأنت مرتاح البال.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="go('browse')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            ابدأ البحث الآن
+          </button>
+          <button class="btn btn-ghost" onclick="go('verify')">كيف يعمل التحقق؟</button>
+        </div>
+        <div class="trust-strip">
+          <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg> تحقق بالهوية الوطنية</span>
+          <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg> أقسام منفصلة للشباب والفتيات</span>
+          <span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> بياناتك محمية ولا تُشارك</span>
+        </div>
+      </div>
+
+      <!-- بطاقة درع الثقة (العنصر المميز) -->
+      <div class="shield-card" aria-label="مثال لملف عضو موثّق">
+        <div class="sc-head">
+          <div class="avatar" style="background:#E95420">ع</div>
+          <div>
+            <div class="nm">عبدالله م.</div>
+            <div class="sub">الرياض · حي النرجس · موظف حكومي</div>
+          </div>
+          <span class="vbadge v-gold"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8L12 2z"/></svg> توثيق ذهبي</span>
+        </div>
+        <div class="check-list">
+          <div class="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg></span><span><b>الهوية الوطنية</b> — تم التحقق عبر نفاذ</span></div>
+          <div class="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg></span><span><b>رقم الجوال</b> — مطابق للهوية</span></div>
+          <div class="check"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg></span><span><b>جهة العمل</b> — تم التأكيد</span></div>
+          <div class="check pending"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span><b>تزكية ساكن سابق</b> — قيد المراجعة</span></div>
+        </div>
+        <div class="sc-meter">
+          <div class="lbl"><span>مستوى الثقة</span><span>85%</span></div>
+          <div class="meter"><i id="meterFill"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2>ثلاث خطوات وتلقى رفيقك</h2>
+        <p>صمّمنا الرحلة بحيث يكون التحقق أول خطوة — مو آخر شي تفكر فيه.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="num">١</span><h3>وثّق هويتك</h3><p>تحقق سريع عبر نفاذ الوطني الموحد، ثم أكّد جوالك وجهة عملك لرفع مستوى ثقتك.</p></div>
+        <div class="step"><span class="num">٢</span><h3>حدّد تفضيلاتك</h3><p>المدينة، الحي، الميزانية، ونمط حياتك: هادئ أو اجتماعي، مدخّن أو لا، مواعيد نومك.</p></div>
+        <div class="step"><span class="num">٣</span><h3>تواصل بأمان</h3><p>راسل الأعضاء الموثّقين داخل المنصة دون مشاركة رقمك حتى تقرر بنفسك.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ BROWSE ============ -->
+<section class="view" id="v-browse">
+  <div class="wrap">
+    <div class="browse">
+      <aside class="filters" aria-label="فلاتر البحث">
+        <h3>تصفية النتائج</h3>
+        <div class="fgroup">
+          <label>القسم</label>
+          <div class="seg" id="segGender">
+            <button class="on" data-g="male" onclick="setGender('male')">شباب</button>
+            <button data-g="female" onclick="setGender('female')">فتيات</button>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label for="fCity">المدينة</label>
+          <select id="fCity" onchange="render()">
+            <option value="">كل المدن</option>
+            <option>الرياض</option><option>جدة</option><option>الدمام</option>
+            <option>الخبر</option><option>مكة المكرمة</option><option>المدينة المنورة</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label for="fBudget">الحد الأعلى للإيجار الشهري (ريال)</label>
+          <input type="number" id="fBudget" placeholder="مثال: 1500" min="0" step="100" oninput="render()">
+        </div>
+        <div class="fgroup">
+          <label>مستوى التوثيق</label>
+          <div class="chip-row" id="chipVerify">
+            <button class="chip on" data-v="any" onclick="setVerify('any')">الكل</button>
+            <button class="chip" data-v="green" onclick="setVerify('green')">موثّق +</button>
+            <button class="chip" data-v="gold" onclick="setVerify('gold')">ذهبي فقط</button>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>نمط الحياة</label>
+          <div class="chip-row" id="chipLife">
+            <button class="chip" data-l="هادئ" onclick="toggleLife(this)">هادئ</button>
+            <button class="chip" data-l="غير مدخّن" onclick="toggleLife(this)">غير مدخّن</button>
+            <button class="chip" data-l="رياضي" onclick="toggleLife(this)">رياضي</button>
+            <button class="chip" data-l="يحب الطبخ" onclick="toggleLife(this)">يحب الطبخ</button>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="results-head">
+          <span class="cnt">تم العثور على <b id="cnt">0</b> عضو موثّق</span>
+          <span class="cnt">مرتّبة حسب مستوى الثقة</span>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERIFY ============ -->
+<section class="view" id="v-verify">
+  <div class="wrap">
+    <div class="verify-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> الثقة أولًا</span>
+        <h2 style="font-size:clamp(24px,3vw,34px);color:var(--najdi);font-weight:800;margin:10px 0 14px">مستويات التوثيق في رفيق سكن</h2>
+        <p style="color:var(--ink-soft);font-size:15px;margin-bottom:28px">كل مستوى يفتح لك مزايا أكثر ويرفع ترتيبك في نتائج البحث. ما نعرض أي ملف بدون تحقق الهوية كحد أدنى.</p>
+        <div class="vlevels">
+          <div class="vlevel">
+            <span class="ring ring-1">١</span>
+            <div><h4>أساسي</h4><p>تحقق الهوية الوطنية عبر نفاذ + تأكيد رقم الجوال. الحد الأدنى لعرض ملفك.</p></div>
+          </div>
+          <div class="vlevel">
+            <span class="ring ring-2">٢</span>
+            <div><h4>موثّق +</h4><p>إضافة إثبات جهة العمل أو الجامعة. يظهر ملفك بشارة خضراء ويتقدم في النتائج.</p></div>
+          </div>
+          <div class="vlevel hl">
+            <span class="ring ring-3">٣</span>
+            <div><h4>ذهبي</h4><p>تزكية من شريك سكن سابق داخل المنصة + سجل نظيف بدون بلاغات. أعلى مستوى ثقة.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vform" aria-label="خطوات التوثيق">
+        <h3>وثّق حسابك</h3>
+        <p>أكمل الخطوات التالية بالترتيب — أغلبها ياخذ أقل من دقيقتين.</p>
+        <div class="vstep done" id="s1">
+          <span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><h5>إنشاء الحساب</h5><p>البريد الإلكتروني وكلمة المرور</p></div>
+          <span class="act pill-done">مكتمل</span>
+        </div>
+        <div class="vstep now" id="s2">
+          <span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h4M15 12h4M5 18c.8-2 2.5-3 4-3s3.2 1 4 3"/></svg></span>
+          <div><h5>التحقق من الهوية الوطنية</h5><p>عبر تطبيق نفاذ — بدون رفع صور للهوية</p></div>
+          <span class="act"><button class="btn-verify" onclick="doStep('s2','s3','تم التحقق من هويتك بنجاح ✓')">تحقق عبر نفاذ</button></span>
+        </div>
+        <div class="vstep" id="s3">
+          <span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+          <div><h5>تأكيد رقم الجوال</h5><p>رمز تحقق يُرسل لجوالك المسجّل بالهوية</p></div>
+          <span class="act"><button class="btn-verify" onclick="doStep('s3','s4','تم تأكيد رقم الجوال ✓')">أرسل الرمز</button></span>
+        </div>
+        <div class="vstep" id="s4">
+          <span class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></span>
+          <div><h5>إثبات جهة العمل / الجامعة</h5><p>بريد العمل الرسمي أو الرقم الجامعي (اختياري — يرفعك لمستوى موثّق +)</p></div>
+          <span class="act"><button class="btn-verify" onclick="doStep('s4',null,'تم تأكيد جهة العمل — أصبحت موثّق + 🎉')">أكّد الآن</button></span>
+        </div>
+        <div class="nafath-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <span>هذا نموذج أولي: في النسخة الفعلية يتم الربط مع نفاذ الوطني الموحد للتحقق الحكومي من الهوية، ولا تُخزَّن أي بيانات هوية على خوادم المنصة.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="view" id="v-road">
+  <div class="wrap">
+    <div class="sec">
+      <div class="sec-head">
+        <h2>خارطة الطريق</h2>
+        <p>نبدأ بالثقة والتوافق، وبعدها نضيف كل ما يسهّل حياتكم المشتركة.</p>
+      </div>
+      <div class="road">
+        <div class="rd"><span class="soon now">متوفر الآن</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h4>التحقق من الهوية</h4><p>توثيق حكومي عبر نفاذ مع مستويات ثقة متدرجة وشارات ظاهرة للجميع.</p></div>
+        <div class="rd"><span class="soon now">تجريبي الآن</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+          <h4>مشاركة الدفعات</h4><p>قسّط الإيجار والفواتير بينكم تلقائيًا، مع تذكير شهري وسجل واضح لكل دفعة.</p></div>
+        <div class="rd"><span class="soon">الربع القادم</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9l-6-6z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg></span>
+          <h4>اتفاقية سكن رقمية</h4><p>عقد داخلي بسيط يوضح الالتزامات بينكم — النظافة، الضيوف، مواعيد الدفع.</p></div>
+        <div class="rd"><span class="soon">لاحقًا</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v9a2 2 0 01-2 2H5a2 2 0 01-2-2v-9z"/><path d="M9 21V12h6v9"/></svg></span>
+          <h4>عروض شقق للمشاركة</h4><p>ملّاك وشقق جاهزة للمشاركة مباشرة، مع تكامل مع منصة إيجار للعقود الرسمية.</p></div>
+        <div class="rd"><span class="soon">لاحقًا</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+          <h4>توافق ذكي</h4><p>مطابقة بالذكاء الاصطناعي حسب نمط الحياة والاهتمامات ومواعيد اليوم.</p></div>
+        <div class="rd"><span class="soon">لاحقًا</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20a8 8 0 100-16 8 8 0 000 16z"/><path d="M12 14a2 2 0 100-4 2 2 0 000 4zM12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
+          <h4>تقييمات ما بعد السكن</h4><p>تقييم متبادل بعد انتهاء فترة السكن يغذّي مستوى الثقة الذهبي.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ PROFILE ============ -->
+<section class="view" id="v-profile">
+  <div class="wrap">
+    <button class="pf-back" onclick="go('browse')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg>
+      رجوع لنتائج البحث
+    </button>
+    <div class="pf-grid">
+      <div class="pf-main">
+        <div class="pf-head">
+          <div class="avatar" id="pfAvatar">أ</div>
+          <div>
+            <h2 id="pfName"></h2>
+            <div class="sub" id="pfSub"></div>
+          </div>
+          <span id="pfBadge" style="margin-inline-start:auto"></span>
+        </div>
+        <div class="pf-sec">
+          <h4>نبذة</h4>
+          <p id="pfAbout"></p>
+        </div>
+        <div class="pf-sec">
+          <h4>تفاصيل السكن المطلوب</h4>
+          <div class="pf-stats">
+            <div class="pf-stat"><b id="pfBudget"></b><span>ريال / شهر</span></div>
+            <div class="pf-stat"><b id="pfRoom"></b><span>نوع الغرفة</span></div>
+            <div class="pf-stat"><b id="pfPeriod"></b><span>مدة السكن</span></div>
+            <div class="pf-stat"><b id="pfArea"></b><span>الحي المفضّل</span></div>
+          </div>
+        </div>
+        <div class="pf-sec">
+          <h4>نمط الحياة</h4>
+          <div class="rc-tags" id="pfLife"></div>
+        </div>
+        <div class="pf-sec">
+          <h4>سجل التحقق</h4>
+          <div class="check-list" id="pfChecks"></div>
+        </div>
+      </div>
+      <div class="pf-side">
+        <div class="pf-card">
+          <h4>نسبة التوافق معك</h4>
+          <div class="compat">
+            <span class="num" id="pfCompat">٩٢٪</span>
+            <p>محسوبة من تطابق الميزانية، الحي، ونمط الحياة بينكما.</p>
+          </div>
+        </div>
+        <div class="pf-card">
+          <h4>تواصل</h4>
+          <div class="pf-actions">
+            <button class="btn btn-primary btn-block" id="pfChatBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-8 8H5l-2 2V12a8 8 0 018-8h2a8 8 0 018 8z"/></svg>
+              ابدأ محادثة
+            </button>
+            <button class="btn btn-ghost btn-block" onclick="toast('تم حفظ الملف في المفضلة ⭐')">حفظ في المفضلة</button>
+            <button class="btn btn-ghost btn-block" style="color:var(--danger)" onclick="toast('شكرًا لك — سيراجع فريقنا البلاغ خلال ٢٤ ساعة')">إبلاغ عن الملف</button>
+          </div>
+        </div>
+        <div class="nafath-note" style="margin-top:0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>رقم الجوال لا يُعرض إلا بعد موافقة الطرفين داخل المحادثة.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAT ============ -->
+<section class="view" id="v-chat">
+  <div class="wrap">
+    <div class="chat-grid">
+      <aside class="chat-list" id="chatList" aria-label="قائمة المحادثات"></aside>
+      <div class="chat-box">
+        <div class="chat-top">
+          <div class="avatar" id="chAvatar">أ</div>
+          <div>
+            <div class="nm" id="chName">اختر محادثة</div>
+            <div class="st" id="chStatus">موثّق عبر نفاذ</div>
+          </div>
+        </div>
+        <div class="chat-msgs" id="chMsgs"></div>
+        <div class="chat-input">
+          <input type="text" id="chInput" placeholder="اكتب رسالتك…" onkeydown="if(event.key==='Enter')sendMsg()">
+          <button onclick="sendMsg()" aria-label="إرسال">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="transform:scaleX(-1)"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAYMENTS ============ -->
+<section class="view" id="v-pay">
+  <div class="wrap">
+    <div class="sec" style="padding-bottom:20px">
+      <span class="demo-band">⚡ نموذج تجريبي — الربط مع مزودي الدفع المرخّصين في مرحلة لاحقة</span>
+      <div class="pay-grid">
+        <div>
+          <div class="pay-hero">
+            <div class="lbl">إيجار شهر شعبان ١٤٤٨هـ — شقة حي النرجس</div>
+            <div class="amt">٢٬٨٠٠ <small>ريال</small></div>
+            <div class="pay-split">
+              <div class="pay-p">
+                <div class="who"><span class="avatar" style="background:#E95420">أ</span> أنت</div>
+                <b>١٬٤٠٠ ريال</b>
+                <div class="st st-paid">✓ مدفوع — ٥ شعبان</div>
+              </div>
+              <div class="pay-p">
+                <div class="who"><span class="avatar" style="background:#772953">ع</span> عبدالله م.</div>
+                <b>١٬٤٠٠ ريال</b>
+                <div class="st st-wait">⏳ بانتظار الدفع</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="toast('تم إرسال تذكير لطيف لعبدالله 🔔')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg>
+              ذكّر شريكك
+            </button>
+            <button class="btn btn-ghost" onclick="toast('في النسخة الفعلية: إضافة فاتورة جديدة وتقسيمها تلقائيًا')">+ أضف فاتورة</button>
+          </div>
+        </div>
+        <div class="bills">
+          <h4>فواتير هذا الشهر</h4>
+          <div class="bill"><span class="ic">⚡</span><div><div class="nm">الكهرباء</div><div class="sub">مقسّمة بالتساوي</div></div><span class="amt">٣٢٠ ر</span><span class="pillst pill-ok">مدفوعة</span></div>
+          <div class="bill"><span class="ic">💧</span><div><div class="nm">المياه</div><div class="sub">مقسّمة بالتساوي</div></div><span class="amt">٩٥ ر</span><span class="pillst pill-ok">مدفوعة</span></div>
+          <div class="bill"><span class="ic">📶</span><div><div class="nm">الإنترنت</div><div class="sub">باسم عبدالله</div></div><span class="amt">٢٧٥ ر</span><span class="pillst pill-wt">متبقية</span></div>
+          <div class="bill"><span class="ic">🧹</span><div><div class="nm">عاملة النظافة</div><div class="sub">مرتين شهريًا</div></div><span class="amt">٢٤٠ ر</span><span class="pillst pill-wt">متبقية</span></div>
+        </div>
+      </div>
+      <div class="pay-history">
+        <h4>سجل الدفعات</h4>
+        <table class="htable">
+          <thead><tr><th>التاريخ</th><th>البند</th><th>دفعها</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+          <tbody>
+            <tr><td>٥ شعبان</td><td>حصتك من الإيجار</td><td>أنت</td><td><b>١٬٤٠٠ ر</b></td><td><span class="pillst pill-ok">مكتملة</span></td></tr>
+            <tr><td>٣ شعبان</td><td>فاتورة الكهرباء</td><td>أنت</td><td><b>١٦٠ ر</b></td><td><span class="pillst pill-ok">مكتملة</span></td></tr>
+            <tr><td>٣ شعبان</td><td>فاتورة الكهرباء</td><td>عبدالله م.</td><td><b>١٦٠ ر</b></td><td><span class="pillst pill-ok">مكتملة</span></td></tr>
+            <tr><td>١ شعبان</td><td>فاتورة المياه</td><td>عبدالله م.</td><td><b>٩٥ ر</b></td><td><span class="pillst pill-ok">مكتملة</span></td></tr>
+            <tr><td>٢٨ رجب</td><td>الإنترنت</td><td>—</td><td><b>٢٧٥ ر</b></td><td><span class="pillst pill-wt">بانتظار</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fwrap">
+    <span>© ١٤٤٨هـ رفيق سكن — نموذج أولي للعرض</span>
+    <span>الرياض · جدة · الدمام · الخبر · مكة · المدينة</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ---------- بيانات تجريبية ---------- */
+const people = [
+  {n:"عبدالله م.", g:"male", city:"الرياض", area:"حي النرجس", job:"موظف حكومي", age:27, budget:1400, v:"gold",  c:"#E95420", life:["هادئ","غير مدخّن"], room:"غرفة خاصة", period:"سنة"},
+  {n:"سلطان ع.",  g:"male", city:"الرياض", area:"حي الملقا",  job:"مهندس برمجيات", age:25, budget:1800, v:"green", c:"#2C001E", life:["رياضي","غير مدخّن"], room:"غرفة خاصة", period:"٦ أشهر"},
+  {n:"فهد س.",    g:"male", city:"جدة",    area:"حي السلامة", job:"طالب جامعي", age:22, budget:900,  v:"green", c:"#772953", life:["يحب الطبخ","هادئ"], room:"غرفة مشتركة", period:"فصل دراسي"},
+  {n:"خالد ر.",   g:"male", city:"الدمام", area:"حي الشاطئ",  job:"محاسب", age:29, budget:1200, v:"base",  c:"#6E6560", life:["غير مدخّن"], room:"غرفة خاصة", period:"سنة"},
+  {n:"ناصر ب.",   g:"male", city:"الخبر",  area:"العقربية",   job:"فني طيران", age:26, budget:1500, v:"gold",  c:"#E95420", life:["رياضي","هادئ","غير مدخّن"], room:"غرفة خاصة", period:"سنتين"},
+  {n:"محمد ح.",   g:"male", city:"جدة",    area:"أبحر الشمالية", job:"صيدلي", age:28, budget:1600, v:"green", c:"#2C001E", life:["يحب الطبخ"], room:"غرفة خاصة", period:"سنة"},
+  {n:"نورة أ.",   g:"female", city:"الرياض", area:"حي الياسمين", job:"معلمة", age:26, budget:1300, v:"gold",  c:"#772953", life:["هادئة","غير مدخّنة"], room:"غرفة خاصة", period:"سنة"},
+  {n:"ريم ف.",    g:"female", city:"الرياض", area:"حي العارض",  job:"محللة بيانات", age:24, budget:1700, v:"green", c:"#E95420", life:["رياضية","هادئة"], room:"غرفة خاصة", period:"سنة"},
+  {n:"لمى ت.",    g:"female", city:"جدة",   area:"حي الروضة",  job:"طالبة طب", age:23, budget:1000, v:"green", c:"#2C001E", life:["تحب الطبخ","غير مدخّنة"], room:"غرفة مشتركة", period:"سنة دراسية"},
+  {n:"سارة ع.",   g:"female", city:"الدمام", area:"حي الفيصلية", job:"ممرضة", age:27, budget:1100, v:"gold",  c:"#E95420", life:["هادئة"], room:"غرفة خاصة", period:"٦ أشهر"},
+  {n:"هند م.",    g:"female", city:"مكة المكرمة", area:"العزيزية", job:"موظفة إدارية", age:25, budget:950, v:"base", c:"#6E6560", life:["غير مدخّنة"], room:"غرفة مشتركة", period:"سنة"},
+  {n:"جود خ.",    g:"female", city:"الخبر", area:"حي الحزام الذهبي", job:"مصممة", age:24, budget:1400, v:"green", c:"#772953", life:["تحب الطبخ","هادئة"], room:"غرفة خاصة", period:"سنة"},
+];
+
+const state = {gender:"male", verify:"any", life:new Set()};
+const rank = {gold:3, green:2, base:1};
+const badge = {
+  gold:  '<span class="vbadge v-gold"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8L12 2z"/></svg> ذهبي</span>',
+  green: '<span class="vbadge v-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg> موثّق +</span>',
+  base:  '<span class="vbadge v-base">أساسي</span>'
+};
+
+/* ---------- التنقل ---------- */
+function go(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  document.getElementById('v-'+v).classList.add('on');
+  document.querySelectorAll('nav.main button').forEach(b=>b.classList.toggle('active', b.dataset.v===v));
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(v==='home') setTimeout(()=>{document.getElementById('meterFill').style.width='85%'},150);
+  if(v==='browse') render();
+}
+
+/* ---------- الفلاتر ---------- */
+function setGender(g){
+  state.gender=g;
+  document.querySelectorAll('#segGender button').forEach(b=>b.classList.toggle('on', b.dataset.g===g));
+  render();
+}
+function setVerify(v){
+  state.verify=v;
+  document.querySelectorAll('#chipVerify .chip').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  render();
+}
+function toggleLife(btn){
+  btn.classList.toggle('on');
+  const l=btn.dataset.l;
+  state.life.has(l)?state.life.delete(l):state.life.add(l);
+  render();
+}
+
+/* ---------- العرض ---------- */
+function render(){
+  const city=document.getElementById('fCity').value;
+  const budget=parseInt(document.getElementById('fBudget').value)||Infinity;
+  let list=people.filter(p=>p.g===state.gender);
+  if(city) list=list.filter(p=>p.city===city);
+  list=list.filter(p=>p.budget<=budget);
+  if(state.verify==='green') list=list.filter(p=>p.v!=='base');
+  if(state.verify==='gold')  list=list.filter(p=>p.v==='gold');
+  if(state.life.size){
+    const match=(x,l)=>x===l||x===l+'ة'||x==='تحب الطبخ'&&l==='يحب الطبخ'||x==='غير مدخّنة'&&l==='غير مدخّن';
+    list=list.filter(p=>[...state.life].every(l=>p.life.some(x=>match(x,l))));
+  }
+  list.sort((a,b)=>rank[b.v]-rank[a.v]);
+
+  document.getElementById('cnt').textContent=list.length.toLocaleString('ar-SA');
+  const el=document.getElementById('cards');
+  if(!list.length){
+    el.innerHTML='<div class="empty"><b>ما لقينا نتائج بهذي الفلاتر</b>جرّب توسّع الميزانية أو تشيل بعض الفلاتر</div>';
+    return;
+  }
+  el.innerHTML=list.map(p=>`
+    <article class="rcard">
+      <div class="rc-top">
+        <div class="avatar" style="background:${p.c}">${p.n[0]}</div>
+        <div>
+          <div class="nm">${p.n} ${p.v!=='base'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>':''}</div>
+          <div class="sub">${p.job} · ${p.age.toLocaleString('ar-SA')} سنة</div>
+        </div>
+        <span style="margin-inline-start:auto">${badge[p.v]}</span>
+      </div>
+      <div class="rc-tags">
+        <span class="tag">📍 ${p.city} — ${p.area}</span>
+        ${p.life.map(l=>`<span class="tag">${l}</span>`).join('')}
+      </div>
+      <div class="rc-info">
+        <span class="kv">نوع الغرفة<b>${p.room}</b></span>
+        <span class="kv">مدة السكن<b>${p.period}</b></span>
+      </div>
+      <div class="rc-foot">
+        <span class="price">${p.budget.toLocaleString('ar-SA')} <small>ريال / شهر</small></span>
+        <span style="display:flex;gap:8px">
+          <button class="btn-sm" style="background:var(--mist);color:var(--najdi)" onclick="openProfile(${p.id})">الملف</button>
+          <button class="btn-sm" onclick="openChat(${p.id})">تواصل</button>
+        </span>
+      </div>
+    </article>`).join('');
+}
+
+/* ---------- التوثيق ---------- */
+function doStep(id,next,msg){
+  const s=document.getElementById(id);
+  s.classList.remove('now');s.classList.add('done');
+  s.querySelector('.st-ic').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="19" height="19"><path d="M5 13l4 4L19 7"/></svg>';
+  s.querySelector('.act').innerHTML='<span class="pill-done">مكتمل</span>';
+  if(next) document.getElementById(next).classList.add('now');
+  toast(msg);
+}
+
+/* ---------- إشعار ---------- */
+let tt;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+
+/* ---------- الملف الشخصي ---------- */
+people.forEach((p,i)=>p.id=i);
+const abouts={
+  male:"أدور شريك سكن ملتزم ونظيف، أحترم الخصوصية وأحب الأجواء المرتبة. دوامي صباحي غالبًا وويكندي بين الرياضة والقهوة.",
+  female:"أبحث عن شريكة سكن هادئة ومنظمة، أقدّر الخصوصية والالتزام بالمواعيد. أحب الأجواء المريحة وجلسات القهوة نهاية الأسبوع."
+};
+function openProfile(id){
+  const p=people[id];
+  document.getElementById('pfAvatar').textContent=p.n[0];
+  document.getElementById('pfAvatar').style.background=p.c;
+  document.getElementById('pfName').innerHTML=p.n+(p.v!=='base'?' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>':'');
+  document.getElementById('pfSub').textContent=`${p.job} · ${p.age.toLocaleString('ar-SA')} سنة · ${p.city}`;
+  document.getElementById('pfBadge').innerHTML=badge[p.v];
+  document.getElementById('pfAbout').textContent=abouts[p.g];
+  document.getElementById('pfBudget').textContent=p.budget.toLocaleString('ar-SA');
+  document.getElementById('pfRoom').textContent=p.room;
+  document.getElementById('pfPeriod').textContent=p.period;
+  document.getElementById('pfArea').textContent=p.area;
+  document.getElementById('pfLife').innerHTML=p.life.map(l=>`<span class="tag">${l}</span>`).join('');
+  const compat=70+((p.budget+p.age)%25);
+  document.getElementById('pfCompat').textContent=compat.toLocaleString('ar-SA')+'٪';
+  const rows=[
+    ['الهوية الوطنية — تم التحقق عبر نفاذ',true],
+    ['رقم الجوال — مطابق للهوية',true],
+    ['جهة العمل — '+(p.v==='base'?'لم تُؤكد بعد':'تم التأكيد'),p.v!=='base'],
+    ['تزكية ساكن سابق — '+(p.v==='gold'?'موثّقة':'غير متوفرة'),p.v==='gold'],
+  ];
+  document.getElementById('pfChecks').innerHTML=rows.map(([t,ok])=>`
+    <div class="check ${ok?'':'pending'}">
+      <span class="ic">${ok
+        ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><path d="M5 13l4 4L19 7"/></svg>'
+        :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'}</span>
+      <span>${t}</span>
+    </div>`).join('');
+  document.getElementById('pfChatBtn').onclick=()=>openChat(id);
+  go('profile');
+}
+
+/* ---------- المحادثات ---------- */
+const chats={};
+let activeChat=null;
+function starter(p){
+  return [
+    {who:'them',txt:`السلام عليكم! شفت ملفك وحسيت إن تفضيلاتنا قريبة من بعض 👍`,t:'٤:١٢ م'},
+    {who:'me',txt:`وعليكم السلام، حياك الله! إيه صحيح، خصوصًا الميزانية والحي.`,t:'٤:١٥ م'},
+    {who:'them',txt:`تمام. أنا مهتم بسكن في ${p.area} تقريبًا، وش رأيك نحدد مكالمة نتعرف أكثر؟`,t:'٤:١٧ م'},
+  ];
+}
+function openChat(id){
+  const p=people[id];
+  if(!chats[id]) chats[id]=starter(p);
+  activeChat=id;
+  renderChatList();
+  document.getElementById('chAvatar').textContent=p.n[0];
+  document.getElementById('chAvatar').style.background=p.c;
+  document.getElementById('chName').textContent=p.n;
+  document.getElementById('chStatus').textContent=p.v==='base'?'توثيق أساسي':'موثّق عبر نفاذ ✓';
+  renderMsgs();
+  go('chat');
+}
+function renderChatList(){
+  const el=document.getElementById('chatList');
+  const ids=Object.keys(chats);
+  if(!ids.length){el.innerHTML='<div style="padding:18px;font-size:13px;color:var(--ink-soft);text-align:center">لا توجد محادثات بعد — ابدأ من نتائج البحث</div>';return}
+  el.innerHTML=ids.map(id=>{
+    const p=people[id],last=chats[id][chats[id].length-1];
+    return `<button class="chat-item ${+id===activeChat?'on':''}" onclick="openChat(${id})">
+      <span class="avatar" style="background:${p.c}">${p.n[0]}</span>
+      <span><span class="nm">${p.n}</span><br><span class="prev">${last.txt}</span></span>
+    </button>`;
+  }).join('');
+}
+function renderMsgs(){
+  const el=document.getElementById('chMsgs');
+  el.innerHTML='<span class="chat-note">🔒 المحادثة داخل المنصة — لا تشارك بياناتك البنكية أبدًا</span>'+
+    chats[activeChat].map(m=>`<div class="msg ${m.who}">${m.txt}<time>${m.t}</time></div>`).join('');
+  el.scrollTop=el.scrollHeight;
+}
+function sendMsg(){
+  const inp=document.getElementById('chInput');
+  const v=inp.value.trim();
+  if(!v||activeChat===null){if(activeChat===null)toast('اختر محادثة أولًا من نتائج البحث');return}
+  chats[activeChat].push({who:'me',txt:v,t:'الآن'});
+  inp.value='';renderMsgs();renderChatList();
+  setTimeout(()=>{
+    chats[activeChat].push({who:'them',txt:'تمام، وصلتني رسالتك 👌 أرد عليك بالتفصيل بعد شوي.',t:'الآن'});
+    renderMsgs();renderChatList();
+  },900);
+}
+renderChatList();
+
+/* تشغيل أولي */
+setTimeout(()=>{document.getElementById('meterFill').style.width='85%'},400);
+render();
+</script>
+</body>
+</html>
