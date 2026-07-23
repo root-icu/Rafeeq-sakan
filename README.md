@@ -5,7 +5,7 @@
 ## 🔗 المعاينة المباشرة
 
 بعد تفعيل GitHub Pages، الرابط سيكون:
-`https://USERNAME.github.io/rafeeq-sakan/`
+`https://root-icu.github.io/rafeeq-sakan/`
 
 ## ✨ ما يتضمنه النموذج
 
